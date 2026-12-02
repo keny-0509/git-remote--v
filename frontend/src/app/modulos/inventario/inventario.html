@@ -1,0 +1,160 @@
+<section class="inventario-container">
+  <!-- Encabezado del módulo -->
+  <div class="inventario-header">
+    <div>
+      <h2>Gestión de Inventario</h2>
+      <p>Minimercado Las Dos Palmas — Control de productos, precios y existencias</p>
+    </div>
+    <button type="button" class="btn-secondary" (click)="cargarProductos()">
+      Actualizar lista
+    </button>
+  </div>
+
+  <!-- Alerta de estado (éxito o error) -->
+  <div
+    *ngIf="mensaje"
+    class="alerta"
+    [ngClass]="tipoMensaje === 'success' ? 'alerta-exito' : 'alerta-error'"
+    role="alert"
+  >
+    {{ mensaje }}
+  </div>
+
+  <!-- Formulario de registro / edición -->
+  <form class="formulario-producto" (ngSubmit)="guardarProducto()">
+    <h3>{{ editando ? 'Editar producto' : 'Registrar nuevo producto' }}</h3>
+
+    <div class="grid-campos">
+      <div class="campo">
+        <label for="nombreProducto">Nombre del producto</label>
+        <input
+          id="nombreProducto"
+          name="nombre_producto"
+          type="text"
+          [(ngModel)]="productoForm.nombre_producto"
+          placeholder="Ej. Arroz Diana 500g"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label for="precioProducto">Precio (COP)</label>
+        <input
+          id="precioProducto"
+          name="precio"
+          type="number"
+          min="1"
+          [(ngModel)]="productoForm.precio"
+          placeholder="Ej. 2500"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label for="stockProducto">Stock disponible</label>
+        <input
+          id="stockProducto"
+          name="stock"
+          type="number"
+          min="0"
+          [(ngModel)]="productoForm.stock"
+          placeholder="Ej. 25"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label for="categoriaProducto">Categoría</label>
+        <select
+          id="categoriaProducto"
+          name="id_categoria"
+          [(ngModel)]="productoForm.id_categoria"
+          required
+        >
+          <option [ngValue]="0" disabled>Selecciona una categoría</option>
+          <option *ngFor="let cat of categorias" [ngValue]="cat.id_categoria">
+            {{ cat.nombre_categoria }}
+          </option>
+        </select>
+      </div>
+    </div>
+
+    <div class="acciones-formulario">
+      <button type="submit" class="btn-primary">
+        {{ editando ? 'Guardar cambios' : 'Agregar producto' }}
+      </button>
+      <button
+        *ngIf="editando"
+        type="button"
+        class="btn-cancelar"
+        (click)="limpiarFormulario()"
+      >
+        Cancelar
+      </button>
+    </div>
+  </form>
+
+  <!-- Buscador y tabla de productos -->
+  <div class="panel-tabla">
+    <div class="barra-busqueda">
+      <input
+        type="text"
+        name="terminoBusqueda"
+        [(ngModel)]="terminoBusqueda"
+        placeholder="Buscar por nombre o categoría..."
+      />
+    </div>
+
+    <div *ngIf="cargando" class="estado-carga">Cargando productos...</div>
+
+    <div class="tabla-responsive" *ngIf="!cargando">
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let prod of productosFiltrados">
+            <td>{{ prod.id_producto }}</td>
+            <td>{{ prod.nombre_producto }}</td>
+            <td>{{ prod.nombre_categoria || 'Sin categoría' }}</td>
+            <td>{{ prod.precio | currency:'COP':'symbol-narrow':'1.0-0' }}</td>
+            <td>
+              <span class="badge-stock" [class.stock-bajo]="prod.stock <= 5">
+                {{ prod.stock }}
+              </span>
+            </td>
+            <td class="celda-acciones">
+              <button
+                type="button"
+                class="btn-editar"
+                (click)="seleccionarParaEditar(prod)"
+              >
+                Editar
+              </button>
+              <button
+                type="button"
+                class="btn-eliminar"
+                (click)="eliminarProducto(prod.id_producto)"
+              >
+                Eliminar
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="productosFiltrados.length === 0">
+            <td colspan="6" class="sin-resultados">
+              No hay productos que coincidan con la búsqueda.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
