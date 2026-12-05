@@ -28,7 +28,11 @@
             $vec = $venta->editar($id, $params);
             break;
 
-        
+        case 'anular':
+            $id = $_GET['id'];
+            $vec = $venta->anular($id);
+            break;
+
         default:
             $vec = [
                 'resultado' => 'ERROR',
@@ -37,6 +41,5 @@
             break;
     }
 
-    $datos = json_encode($vec);
-    echo $datos;
+    echo json_encode($vec);
 ?>

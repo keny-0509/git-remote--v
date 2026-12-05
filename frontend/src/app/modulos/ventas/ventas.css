@@ -1,0 +1,25 @@
+.titulo-modulo {
+  color: #0078AF;
+}
+
+.card-header.bg-primary-custom {
+  background-color: #0078AF !important;
+  color: #FFFFFF !important;
+}
+
+.btn-success-custom {
+  background-color: #28A745;
+  border-color: #28A745;
+  color: #FFFFFF;
+}
+
+.btn-success-custom:hover {
+  background-color: #218838;
+  border-color: #1e7e34;
+}
+
+.badge-total {
+  background-color: #F4F6F8;
+  border-left: 4px solid #28A745;
+  color: #1f2937;
+}
